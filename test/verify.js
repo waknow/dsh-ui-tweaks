@@ -65,4 +65,13 @@ for (const readme of ['README.md', 'README.en.md']) {
   for (const row of rows) assert.ok(content.includes(row.name), `${readme} must mention ${row.name}`)
 }
 
+// Local workspace sub-plugin packaging.
+assert.ok(pkg.workspaces?.includes('packages/*'), 'root package must expose the packages workspace')
+const autoPin = JSON.parse(readFileSync(join(root, 'packages/auto-pin-workspaces/package.json'), 'utf8'))
+assert.equal(autoPin.name, 'dsh-auto-pin-workspaces')
+assert.ok(rows.some(row => row.name === 'dsh-auto-pin-workspaces'), 'bundle patch must insert dsh-auto-pin-workspaces')
+assert.equal(autoPin.exports['./client'], './lib/client.js')
+assert.equal(autoPin.dsh?.client?.platform, 'web')
+assert.ok(existsSync(join(root, 'node_modules/dsh-auto-pin-workspaces/lib/client.js')), 'workspace sub-plugin must be installed')
+
 console.log(`dsh-ui-tweaks: ${rows.length} theme row(s) verified`)

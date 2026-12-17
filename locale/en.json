@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "UI tweaks",
-    "description": "A plugin bundle of independent interface tweaks for the DSH Web GUI. Each theme is its own plugin row on the Plugins page and can be turned on or off individually; this bundle currently includes the web icon indicator, which mirrors session state onto the browser tab icon."
+    "description": "A plugin bundle of independent interface tweaks for the DSH Web GUI. Each theme is its own plugin row on the Plugins page and can be turned on or off individually; this bundle currently includes the web icon indicator and auto-pinned workspaces."
   }
 }

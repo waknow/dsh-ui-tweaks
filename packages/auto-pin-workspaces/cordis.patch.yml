@@ -1,0 +1,4 @@
+# dsh-auto-pin-workspaces bundle patch
+- insert:
+    - id: dsh-auto-pin-workspaces
+      name: dsh-auto-pin-workspaces

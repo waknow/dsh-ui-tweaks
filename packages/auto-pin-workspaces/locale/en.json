@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auto-pin workspaces",
+    "description": "Automatically keeps workspaces with session activity in the chosen window pinned at the top of the workspace list, keeps their pinned order stable, and adds a manual pin/unpin entry on workspace rows."
+  }
+}

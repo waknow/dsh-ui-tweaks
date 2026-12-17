@@ -5,6 +5,9 @@
   "icon": "icon.svg",
   "type": "module",
   "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/waknow/dsh-ui-tweaks.git"
@@ -50,9 +53,10 @@
     }
   },
   "dependencies": {
+    "dsh-auto-pin-workspaces": "0.1.0",
     "dsh-web-icon-indicator": "^0.7.1"
   },
   "scripts": {
-    "test": "node test/verify.js"
+    "test": "node test/verify.js && npm test --workspace dsh-auto-pin-workspaces"
   }
 }

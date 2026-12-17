@@ -8,6 +8,16 @@ All notable changes to **@waknow/dsh-ui-tweaks** are documented here.
 
 - Make Chinese the default documentation and move English documentation to `README.en.md`.
 
+### Fixed
+
+- Keep the workspace pin button aligned with host row-action visibility: it stays visible while a row menu is open, shows for keyboard focus, and no longer lingers after a pointer click.
+- Use the host's workspace pin icons for the context menu, show a persistent filled pin on pinned workspaces, and expose action-specific success/failure feedback.
+- Avoid stale poll responses overwriting pin changes, enhance rows after state recovery, and convert an explicit pin on an auto-pinned workspace into a permanent manual pin.
+
+### Added
+
+- Add the `dsh-auto-pin-workspaces` sub-plugin: automatically pins workspaces with recent session activity, keeps a stable pinned order, and provides hover-button and menu manual pin/unpin entries.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

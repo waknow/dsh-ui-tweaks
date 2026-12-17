@@ -10,3 +10,5 @@
 - insert:
     - id: dsh-web-icon-indicator
       name: dsh-web-icon-indicator
+    - id: dsh-auto-pin-workspaces
+      name: dsh-auto-pin-workspaces

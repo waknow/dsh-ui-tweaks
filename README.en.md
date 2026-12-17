@@ -9,6 +9,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 | Theme | Package | What it does |
 | --- | --- | --- |
 | Web icon indicator | [`dsh-web-icon-indicator`](https://github.com/waknow/dsh-web-icon-indicator) | Mirrors session state (idle / running / asking / done) onto the browser tab favicon, with configurable colors and effects, and shows the active agent count when several agents are busy. |
+| Auto-pinned workspaces | `dsh-auto-pin-workspaces` | Automatically places workspaces with recent session activity at the top of the workspace list with a stable pinned order, and lets them leave when inactive. Workspace hover buttons and the row menu offer manual pin/unpin; manual pins stay permanently. |
 
 ## Install
 
