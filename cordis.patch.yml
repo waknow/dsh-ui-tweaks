@@ -1,0 +1,12 @@
+# dsh-ui-tweaks bundle patch
+#
+# Each theme is a separate DSH plugin package listed in `dependencies`.
+# Insert one row per theme. Keep the row id and name identical to the
+# theme package's own cordis.patch.yml where it has one, so the bundle
+# and direct installation share the same configuration override.
+#
+# Install the whole bundle:
+#   dsh plugin --profile web add @waknow/dsh-ui-tweaks
+- insert:
+    - id: dsh-web-icon-indicator
+      name: dsh-web-icon-indicator

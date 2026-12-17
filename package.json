@@ -1,0 +1,58 @@
+{
+  "name": "@waknow/dsh-ui-tweaks",
+  "version": "0.1.0",
+  "description": "A DSH plugin bundle of independent UI tweaks for the Web GUI. Each theme is a separately toggleable plugin. · DSH Web 界面独立 UI 调整插件包，每个主题都是可单独开关的插件。",
+  "icon": "icon.svg",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waknow/dsh-ui-tweaks.git"
+  },
+  "homepage": "https://github.com/waknow/dsh-ui-tweaks#readme",
+  "bugs": {
+    "url": "https://github.com/waknow/dsh-ui-tweaks/issues"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "test"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "ui-tweaks",
+    "theme"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "dsh-web-icon-indicator": "^0.7.1"
+  },
+  "scripts": {
+    "test": "node test/verify.js"
+  }
+}
