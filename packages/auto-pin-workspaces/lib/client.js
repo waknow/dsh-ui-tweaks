@@ -2,9 +2,10 @@
  * Browser half of dsh-auto-pin-workspaces.
  *
  * Adds a manual pin/unpin entry to the Workspace "..." menu and augments each
- * Workspace row with a pin button to the right of its title. DSH has no public
- * Workspace row action slot, so the button is inserted into the row's title
- * container; the menu entry uses the public contextMenus registry.
+ * Workspace row with a pin button in its trailing action strip — the rightmost
+ * control, mirroring the Session row's pin action. DSH has no public Workspace
+ * row action slot, so the button is appended to the row's existing trailing
+ * actions container; the menu entry uses the public contextMenus registry.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-auto-pin-workspaces',
@@ -12,6 +13,7 @@ window.__ModuleLoader__.load({
     const NS = 'dshAutoPinWorkspaces'
     const BASE = '/dsh-auto-pin-workspaces'
     const BUTTON_ATTR = 'data-dsh-workspace-pin'
+    const ACTIONS_ATTR = 'data-dsh-auto-pin-actions'
     const STYLE_ID = 'dsh-auto-pin-workspaces-style'
 
     const DICT = {
@@ -205,19 +207,24 @@ window.__ModuleLoader__.load({
             if (!menuButton || !menuButton.parentElement) continue
             let actions = menuButton.parentElement
             while (actions.parentElement && actions.parentElement !== row) actions = actions.parentElement
-            const text = actions.previousElementSibling
-            if (!text || !text.firstElementChild) continue
-            let button = text.querySelector(':scope > button[' + BUTTON_ATTR + '="' + CSS.escape(id) + '"]')
+            if (actions.parentElement !== row) continue
+            let button = null
+            for (const child of actions.children) {
+              if (child.getAttribute(BUTTON_ATTR) === id) {
+                button = child
+                break
+              }
+            }
             if (!button) {
-              text.setAttribute('data-dsh-auto-pin-host', '1')
-              text.style.flexDirection = 'row'
-              text.style.alignItems = 'center'
-              text.style.gap = '4px'
               button = makeButton(id)
-              text.insertBefore(button, text.firstElementChild.nextSibling)
+              actions.appendChild(button)
             } else {
               updateButton(button, id)
             }
+            actions.setAttribute(ACTIONS_ATTR, '1')
+            // Row re-renders may rebuild the host's own trailing controls; keep
+            // the pin last so it stays the row's rightmost action.
+            if (actions.lastElementChild !== button) actions.appendChild(button)
           }
         }
 
@@ -234,10 +241,9 @@ window.__ModuleLoader__.load({
           const style = document.createElement('style')
           style.id = STYLE_ID
           style.textContent =
-            '.dsh-auto-pin-workspaces-button{flex:none;display:none;align-items:center;justify-content:center;width:24px;height:24px;margin:-4px;border:none;border-radius:var(--dsw-radius-xs);padding:0;background:transparent;cursor:pointer;color:var(--dsw-alias-label-tertiary);}'
+            '.dsh-auto-pin-workspaces-button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-4px;border:none;border-radius:var(--dsw-radius-xs);padding:0;background:transparent;cursor:pointer;color:var(--dsw-alias-label-tertiary);}'
             + '.dsh-auto-pin-workspaces-button > svg{width:14px;height:14px;}'
-            + '@media (hover:hover){[data-row-key^="workspace:"]:hover .dsh-auto-pin-workspaces-button,[data-row-key^="workspace:"]:has(button[aria-haspopup="menu"][aria-expanded="true"]) .dsh-auto-pin-workspaces-button,html[data-input-modality="keyboard"] [data-row-key^="workspace:"]:focus-within .dsh-auto-pin-workspaces-button{display:inline-flex;}}'
-            + '@media (hover:none){[data-row-key^="workspace:"] .dsh-auto-pin-workspaces-button{display:inline-flex;}}'
+            + '@media (hover:hover){html[data-input-modality="keyboard"] [data-row-key^="workspace:"]:focus-within [data-dsh-auto-pin-actions="1"]{display:inline-flex;}}'
             + '.dsh-auto-pin-workspaces-button:hover{color:var(--dsw-alias-label-primary);}'
             + '.dsh-auto-pin-workspaces-button:focus-visible{outline-offset:-2px;}'
             + '.dsh-auto-pin-workspaces-button:disabled{opacity:.5;cursor:default;}'
@@ -258,12 +264,14 @@ window.__ModuleLoader__.load({
             if (observer) observer.disconnect()
             style.remove()
             for (const button of document.querySelectorAll('button[' + BUTTON_ATTR + ']')) button.remove()
+            // Legacy cleanup for a hot reload from the title-container placement.
             for (const host of document.querySelectorAll('[data-dsh-auto-pin-host]')) {
               host.style.removeProperty('flex-direction')
               host.style.removeProperty('align-items')
               host.style.removeProperty('gap')
               host.removeAttribute('data-dsh-auto-pin-host')
             }
+            for (const host of document.querySelectorAll('[' + ACTIONS_ATTR + ']')) host.removeAttribute(ACTIONS_ATTR)
           }
         })
 

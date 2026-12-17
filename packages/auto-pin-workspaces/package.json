@@ -44,6 +44,6 @@
     "@deepseek-ai/schemastery": "^3.18.2"
   },
   "scripts": {
-    "test": "node test/manager.test.js && node test/plugin.test.js && node test/client.test.js"
+    "test": "node test/manager.test.js && node test/plugin.test.js && node test/client.test.js && node test/client-placement.test.js"
   }
 }

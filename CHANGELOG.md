@@ -7,6 +7,7 @@ All notable changes to **@waknow/dsh-ui-tweaks** are documented here.
 ### Changed
 
 - Make Chinese the default documentation and move English documentation to `README.en.md`.
+- Move the workspace pin button into the row's trailing action strip (rightmost, mirroring Session rows) instead of placing it beside the workspace name.
 
 ### Fixed
 
