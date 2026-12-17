@@ -60,7 +60,7 @@ assert.ok(statSync(iconPath).size <= 256 * 1024, 'icon must stay under 256 KiB')
 assert.match(read(pkg.icon), /<svg[\s>]/, 'icon must be an SVG document')
 
 // Both READMEs must list every theme package.
-for (const readme of ['README.md', 'README.zh.md']) {
+for (const readme of ['README.md', 'README.en.md']) {
   const content = read(readme)
   for (const row of rows) assert.ok(content.includes(row.name), `${readme} must mention ${row.name}`)
 }
