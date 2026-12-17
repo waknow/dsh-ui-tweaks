@@ -236,7 +236,6 @@ window.__ModuleLoader__.load({
           style.textContent =
             '.dsh-auto-pin-workspaces-button{flex:none;display:none;align-items:center;justify-content:center;width:24px;height:24px;margin:-4px;border:none;border-radius:var(--dsw-radius-xs);padding:0;background:transparent;cursor:pointer;color:var(--dsw-alias-label-tertiary);}'
             + '.dsh-auto-pin-workspaces-button > svg{width:14px;height:14px;}'
-            + '.dsh-auto-pin-workspaces-button[data-pinned="1"]{display:inline-flex;}'
             + '@media (hover:hover){[data-row-key^="workspace:"]:hover .dsh-auto-pin-workspaces-button,[data-row-key^="workspace:"]:has(button[aria-haspopup="menu"][aria-expanded="true"]) .dsh-auto-pin-workspaces-button,html[data-input-modality="keyboard"] [data-row-key^="workspace:"]:focus-within .dsh-auto-pin-workspaces-button{display:inline-flex;}}'
             + '@media (hover:none){[data-row-key^="workspace:"] .dsh-auto-pin-workspaces-button{display:inline-flex;}}'
             + '.dsh-auto-pin-workspaces-button:hover{color:var(--dsw-alias-label-primary);}'

@@ -10,8 +10,8 @@ All notable changes to **@waknow/dsh-ui-tweaks** are documented here.
 
 ### Fixed
 
-- Keep the workspace pin button aligned with host row-action visibility: it stays visible while a row menu is open, shows for keyboard focus, and no longer lingers after a pointer click.
-- Use the host's workspace pin icons for the context menu, show a persistent filled pin on pinned workspaces, and expose action-specific success/failure feedback.
+- Keep the workspace pin button aligned with host row-action visibility: it stays visible while a row menu is open, shows for keyboard focus, no longer lingers after a pointer click, and pinned workspaces show the filled pin only on hover.
+- Use the host's workspace pin icons for the context menu and expose action-specific success/failure feedback.
 - Avoid stale poll responses overwriting pin changes, enhance rows after state recovery, and convert an explicit pin on an auto-pinned workspace into a permanent manual pin.
 
 ### Added
