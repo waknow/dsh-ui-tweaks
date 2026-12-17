@@ -44,7 +44,7 @@ Each theme ships as its own package because DSH attaches a package's browser hal
 1. Publish the theme as a DSH plugin package. A theme with browser UI declares `dsh.client` and exports `./client`; it may also declare its own `dsh.bundle.patch`.
 2. Add the package to `dependencies` in `package.json`.
 3. Insert its plugin row into `cordis.patch.yml`. Use the `id` and `name` from the theme's own patch when it has one; otherwise use the package name as both.
-4. Add the theme to the table in `README.md` and `README.zh.md`.
+4. Add the theme to the table in `README.md` (Chinese) and `README.en.md` (English).
 5. Run `npm install` and then `npm test`.
 
 Keep each theme's version independent. This bundle's version describes the collection, not the individual themes.

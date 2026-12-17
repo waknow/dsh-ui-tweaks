@@ -44,7 +44,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-ui-tweaks
 1. 将主题发布为 DSH 插件包。带浏览器界面的主题声明 `dsh.client` 并导出 `./client`；它也可以声明自己的 `dsh.bundle.patch`。
 2. 把该包加入 `package.json` 的 `dependencies`。
 3. 在 `cordis.patch.yml` 中插入它的插件行。若主题自带 patch，沿用其中的 `id` 与 `name`；否则把包名同时用作两者。
-4. 把主题加入 `README.md` 与 `README.zh.md` 的主题表格。
+4. 把主题加入 `README.md`（中文）与 `README.en.md`（英文）的主题表格。
 5. 执行 `npm install`，再执行 `npm test`。
 
 每个主题独立维护版本号。本插件包的版本号描述的是这个合集，而不是单个主题。
